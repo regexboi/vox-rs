@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vox-rs Performance Report</title>
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --paper-2: #e6ddcd;
+      --ink: #191612;
+      --muted: #665d52;
+      --line: rgba(25, 22, 18, 0.16);
+      --accent: #be5a2e;
+      --accent-2: #0f7468;
+      --accent-3: #b6941b;
+      --shadow: 0 32px 120px rgba(25, 22, 18, 0.12);
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(190, 90, 46, 0.12), transparent 32%),
+        radial-gradient(circle at 10% 40%, rgba(15, 116, 104, 0.09), transparent 28%),
+        linear-gradient(180deg, #f7f2e9 0%, var(--paper) 38%, #efe6d6 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(25, 22, 18, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25, 22, 18, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.18));
+      opacity: 0.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(25, 22, 18, 0.75);
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding: 48px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .brandline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(25, 22, 18, 0.7);
+    }
+
+    .hero h1 {
+      margin: 16px 0 20px;
+      max-width: 11ch;
+      font-size: clamp(3.2rem, 8vw, 7.3rem);
+      line-height: 0.92;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+    }
+
+    .lede {
+      max-width: 44rem;
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border: 1px solid rgba(25, 22, 18, 0.15);
+      text-decoration: none;
+      border-radius: 999px;
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.46);
+      backdrop-filter: blur(12px);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(25, 22, 18, 0.32);
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .button.primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: transparent;
+    }
+
+    .scoreboard {
+      padding: 32px 0 0 36px;
+      border-left: 1px solid var(--line);
+      position: relative;
+    }
+
+    .scoreboard::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, rgba(25, 22, 18, 0.38), transparent);
+      transform-origin: top;
+      animation: sweep 1.2s ease-out both;
+    }
+
+    @keyframes sweep {
+      from { transform: scaleY(0); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    .score-big {
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      margin: 0;
+    }
+
+    .score-label {
+      margin-top: 8px;
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(25, 22, 18, 0.68);
+    }
+
+    .delta {
+      margin-top: 24px;
+      display: grid;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .delta-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 13px;
+    }
+
+    .delta-line strong {
+      font-size: 15px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      margin: 14px 0 0;
+      font-size: clamp(2.3rem, 5vw, 4.4rem);
+      line-height: 0.97;
+      letter-spacing: -0.04em;
+      max-width: 10ch;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 40rem;
+    }
+
+    .runway {
+      display: grid;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 110px;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .bar-label {
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(25, 22, 18, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(var(--bar) * 1%);
+      border-radius: inherit;
+      transform-origin: left;
+      transform: scaleX(0.08);
+      opacity: 0;
+      transition: transform 900ms cubic-bezier(0.2, 1, 0.25, 1), opacity 500ms ease;
+    }
+
+    .visible .bar-fill {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .bar-fill.old-rust { background: linear-gradient(90deg, rgba(25,22,18,0.2), rgba(25,22,18,0.78)); }
+    .bar-fill.phase-one { background: linear-gradient(90deg, rgba(182,148,27,0.3), rgba(182,148,27,0.95)); }
+    .bar-fill.python { background: linear-gradient(90deg, rgba(15,116,104,0.28), rgba(15,116,104,0.95)); }
+    .bar-fill.new-rust { background: linear-gradient(90deg, rgba(190,90,46,0.28), rgba(190,90,46,1)); }
+
+    .bar-value {
+      text-align: right;
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 14px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin-top: 48px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .metric {
+      padding-right: 18px;
+      border-right: 1px solid var(--line);
+    }
+
+    .metric:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .metric .value {
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      letter-spacing: -0.05em;
+      margin: 0 0 6px;
+    }
+
+    .metric .label {
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(25, 22, 18, 0.72);
+      margin-bottom: 10px;
+    }
+
+    .metric p {
+      margin: 0;
+      font-size: 0.99rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .chapters {
+      display: grid;
+      gap: 28px;
+      margin-top: 18px;
+    }
+
+    .chapter {
+      display: grid;
+      grid-template-columns: 120px 1fr 0.9fr;
+      gap: 26px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .chapter:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter-no {
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      line-height: 1;
+      letter-spacing: -0.08em;
+      color: rgba(25, 22, 18, 0.35);
+    }
+
+    .chapter h3 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+    }
+
+    .chapter p,
+    .chapter li {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.68;
+    }
+
+    .chapter ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .codeband {
+      padding: 18px 20px;
+      border: 1px solid rgba(25, 22, 18, 0.1);
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow: hidden;
+    }
+
+    .codeband .accent { color: var(--accent); }
+    .codeband .accent2 { color: var(--accent-2); }
+    .codeband .accent3 { color: var(--accent-3); }
+
+    .evidence {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .pillars {
+      display: grid;
+      gap: 18px;
+      padding-top: 12px;
+    }
+
+    .pillar {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 18px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .pillar .tag {
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(25, 22, 18, 0.6);
+      padding-top: 4px;
+    }
+
+    .pillar strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .foot {
+      padding-bottom: 110px;
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .foot h3 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+    }
+
+    .foot p,
+    .foot li {
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 0.98rem;
+    }
+
+    .foot ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .report-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-family: "SFMono-Regular", "IBM Plex Mono", "Menlo", monospace;
+      font-size: 12px;
+      line-height: 1.8;
+      color: rgba(25, 22, 18, 0.64);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 1, 0.25, 1);
+    }
+
+    .visible.fade-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-head,
+      .evidence,
+      .foot-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scoreboard {
+        padding: 26px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .chapter {
+        grid-template-columns: 72px 1fr;
+      }
+
+      .chapter > :last-child {
+        grid-column: 2;
+      }
+
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metric {
+        border-right: 0;
+        padding-right: 0;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .bar-value {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .fade-up,
+      .bar-fill {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero section">
+      <div class="wrap">
+        <div class="brandline fade-up reveal">
+          <span>vox-rs performance report</span>
+          <span>March 2026</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow fade-up reveal">Rust vs Python MLX</div>
+            <h1 class="fade-up reveal">Candle, properly wired, outran the Python MLX baseline.</h1>
+            <p class="lede fade-up reveal">
+              The win did not come from inventing a new model path. It came from removing waste: stop rebuilding
+              attention out of generic ops, stop redoing tiny decoder work every token, and stop shipping the encoder
+              stem out to the CPU when the rest of the model already lives on Metal.
+            </p>
+            <div class="hero-actions fade-up reveal">
+              <a class="button primary" href="#benchmarks">See Benchmarks</a>
+              <a class="button" href="#how">How We Did It</a>
+            </div>
+          </div>
+          <aside class="scoreboard fade-up reveal">
+            <p class="score-big">3.38s</p>
+            <div class="score-label">Rust process wall, male.wav mean</div>
+            <div class="delta">
+              <div class="delta-line"><span>Prior Python reference</span><strong>4.62s</strong></div>
+              <div class="delta-line"><span>Absolute advantage</span><strong>1.24s</strong></div>
+              <div class="delta-line"><span>Relative drop vs Python</span><strong>26.8%</strong></div>
+              <div class="delta-line"><span>Best warm Rust run</span><strong>3.36s</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <div class="wrap">
+        <div class="section-head fade-up reveal">
+          <div>
+            <div class="eyebrow">Benchmark Runway</div>
+            <h2>One clip. Three rewrite phases. A clear crossover.</h2>
+          </div>
+          <p>
+            The important shift was not incremental tuning. The graph broke only after the hot path stopped paying for
+            manual attention composition and CPU convolution. Phase one narrowed the gap. Phase two made the crossover
+            obvious.
+          </p>
+        </div>
+
+        <div class="runway reveal">
+          <div class="bar-row">
+            <div class="bar-label">Rust Before Rewrite</div>
+            <div class="bar-track"><div class="bar-fill old-rust" style="--bar: 94.75;"></div></div>
+            <div class="bar-value">7.58s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Rust After SDPA / RoPE / Cond</div>
+            <div class="bar-track"><div class="bar-fill phase-one" style="--bar: 73.63;"></div></div>
+            <div class="bar-value">5.89s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Python MLX Reference</div>
+            <div class="bar-track"><div class="bar-fill python" style="--bar: 57.75;"></div></div>
+            <div class="bar-value">4.62s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Rust Current</div>
+            <div class="bar-track"><div class="bar-fill new-rust" style="--bar: 42.25;"></div></div>
+            <div class="bar-value">3.38s</div>
+          </div>
+        </div>
+
+        <div class="metric-grid fade-up reveal">
+          <div class="metric">
+            <p class="value">4.9x</p>
+            <div class="label">Decoder SDPA win</div>
+            <p>On decoder-shaped attention, Candle Metal SDPA was about 4.9 times faster than the old generic path.</p>
+          </div>
+          <div class="metric">
+            <p class="value">20.1x</p>
+            <div class="label">Encoder causal SDPA win</div>
+            <p>On encoder-shaped causal attention, the fused kernel demolished the explicit matmul-mask-softmax path.</p>
+          </div>
+          <div class="metric">
+            <p class="value">13.7x</p>
+            <div class="label">RoPE kernel win</div>
+            <p>Manual rotary embedding math was replaced with Candle’s Metal `rope_i` implementation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head fade-up reveal">
+          <div>
+            <div class="eyebrow">Interventions</div>
+            <h2>We did not out-model MLX. We out-removed waste.</h2>
+          </div>
+          <p>
+            The report below is the actual performance story in order: the decoder was composed out of slow generic
+            pieces, the adaptive conditioning was doing needless repeat work, and the encoder stem was still taking a
+            CPU detour. Fix those three things and Candle stopped behaving like the bottleneck.
+          </p>
+        </div>
+
+        <div class="chapters">
+          <article class="chapter fade-up reveal">
+            <div class="chapter-no">01</div>
+            <div>
+              <h3>Swap generic attention for Candle’s fused Metal kernels.</h3>
+              <p>
+                The old path projected q, k, and v, manually applied RoPE, repeated grouped-query heads, built
+                attention scores, applied the mask, softmaxed, and only then multiplied by v. Candle already shipped the
+                exact Metal kernels needed for the no-mask hot path.
+              </p>
+              <ul>
+                <li>Replaced manual rotary math with `candle_nn::rotary_emb::rope_i`.</li>
+                <li>Replaced explicit attention composition with `candle_nn::ops::sdpa`.</li>
+                <li>Removed explicit decoder `repeat_kv` from the common no-mask path.</li>
+              </ul>
+            </div>
+            <div class="codeband">
+              <div><span class="accent2">before</span>: q/k/v → manual RoPE → repeat_kv → qkᵀ → mask → softmax → pv</div>
+              <div><span class="accent">after</span>: q/k/v → <span class="accent">rope_i</span> → <span class="accent">sdpa</span> → output</div>
+            </div>
+          </article>
+
+          <article class="chapter fade-up reveal">
+            <div class="chapter-no">02</div>
+            <div>
+              <h3>Prepare decoder conditioning once, not every token.</h3>
+              <p>
+                The adaptive conditioning path was small but repeated relentlessly: every token, every layer, every
+                utterance. The math itself was not huge. The launch count was. Precomputing each layer’s
+                <code>ada_norm(t_cond) + 1</code> moved that work out of the autoregressive loop.
+              </p>
+              <ul>
+                <li>Prepared per-layer conditioning tensors once per utterance.</li>
+                <li>Reused them across prefill and decode steps.</li>
+                <li>Cut thousands of tiny decoder-side launches from a typical transcription.</li>
+              </ul>
+            </div>
+            <div class="codeband">
+              <div><span class="accent3">old loop</span>: 26 layers × 2 tiny linears × every token</div>
+              <div><span class="accent">new loop</span>: prepare once → broadcast multiply only</div>
+            </div>
+          </article>
+
+          <article class="chapter fade-up reveal">
+            <div class="chapter-no">03</div>
+            <div>
+              <h3>Replace the CPU conv stem with a native Metal causal-conv path.</h3>
+              <p>
+                This was the decisive move. The encoder stem still converted tensors to `f32`, copied them to the CPU,
+                ran nested Rust loops, then copied the result back to Metal. The rest of the model was already on the
+                GPU. The fix was to write a native Metal causal-conv op and keep the old CPU code only as fallback.
+              </p>
+              <ul>
+                <li>Added a new `metal_conv.rs` custom op for the two encoder conv layers.</li>
+                <li>Preserved the known-good outputs on both public test clips.</li>
+                <li>Dropped the process wall from the high 5s to the low 3s.</li>
+              </ul>
+            </div>
+            <div class="codeband">
+              <div><span class="accent2">before</span>: Metal → CPU → scalar conv loops → Metal</div>
+              <div><span class="accent">after</span>: Metal input → <span class="accent">native causal_conv1d_f16</span> → Metal output</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head fade-up reveal">
+          <div>
+            <div class="eyebrow">Why It Worked</div>
+            <h2>This was a kernel-selection story, not a language-war story.</h2>
+          </div>
+          <p>
+            The result is impressive because the final system is still fundamentally Candle-based. The speedup came from
+            choosing the right kernels and refusing pointless device hops. In other words: Rust won here because the
+            implementation stopped acting like a prototype.
+          </p>
+        </div>
+
+        <div class="evidence">
+          <div class="pillars fade-up reveal">
+            <div class="pillar">
+              <div class="tag">Decoder</div>
+              <div>
+                <strong>The decoder stopped spending time on self-inflicted composition overhead.</strong>
+                The attention path now stays close to the Metal kernels Candle already shipped instead of rebuilding the
+                math out of generic operations.
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="tag">Encoder</div>
+              <div>
+                <strong>The encoder stem no longer pays a CPU round-trip tax.</strong>
+                Once the conv stem stayed on Metal, the encoder’s wall time ceased to be the obvious anchor.
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="tag">System</div>
+              <div>
+                <strong>The remaining fixed cost is startup, not inference shape mismatch.</strong>
+                Runtime load is now a more meaningful next target than the original hot-path questions.
+              </div>
+            </div>
+          </div>
+
+          <div class="codeband fade-up reveal">
+            <div><span class="accent">Current male.wav warm runs</span></div>
+            <div>runtime_load ≈ 0.90s</div>
+            <div>process wall ≈ 3.36s to 3.40s</div>
+            <div>female.wav process wall ≈ 3.38s</div>
+            <div style="margin-top: 12px;"><span class="accent2">Prior Python reference</span></div>
+            <div>mean wall 4.62s</div>
+            <div>best wall 4.51s</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section foot">
+      <div class="wrap">
+        <div class="section-head fade-up reveal">
+          <div>
+            <div class="eyebrow">Method</div>
+            <h2>Benchmarks, caveats, and what remains worth doing.</h2>
+          </div>
+          <p>
+            The report uses the same local 4-bit model and the known-good public clips. The short correctness checks on
+            `male.wav` and `female.wav` passed, but the longer benchmark transcripts drift from the Python reference.
+          </p>
+        </div>
+
+        <div class="foot-grid fade-up reveal">
+          <div>
+            <h3>What was verified</h3>
+            <ul>
+              <li>`cargo build --release`</li>
+              <li>`cargo test --release`</li>
+              <li>Correct offline transcript on `male.wav`</li>
+              <li>Correct offline transcript on `female.wav`</li>
+              <li>Repeat warm-run wall times on `male.wav`</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Important caveat</h3>
+            <p>
+              The speedups here are real, but they are not a clean accuracy win. In the checked-in multi-duration
+              benchmark, the Rust transcript diverges from the Python reference starting at 60 seconds and is heavily
+              degraded by 180 seconds and 300 seconds.
+            </p>
+            <p>
+              The next clean target is long-form decoding correctness, then runtime load.
+            </p>
+          </div>
+        </div>
+
+        <div class="report-note fade-up reveal">
+          Report generated from the measured rewrite sequence in <code>vox-rs</code>: fused Candle Metal SDPA,
+          fused Candle Metal RoPE, prepared decoder conditioning, and a native Metal causal-conv rewrite.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+  </script>
+</body>
+</html>

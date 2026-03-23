@@ -1,0 +1,472 @@
+{
+  "manifest": {
+    "repo_root": "/Users/mishca/scripts/voxmlx",
+    "bench_root": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks",
+    "source": {
+      "id": "on_liberty_ch1",
+      "title": "On Liberty, Chapter I",
+      "page_url": "https://pressbooks.library.torontomu.ca/onliberty/back-matter/librivox-audio-book/",
+      "audio_url": "https://ia800300.us.archive.org/6/items/on_liberty_librivox/on_liberty_1_mill.mp3",
+      "license": "Public domain",
+      "download_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/downloads/on_liberty_ch1.mp3",
+      "duration_s": 2690.55475,
+      "bytes": 43049395
+    },
+    "clips": [
+      {
+        "id": "15s",
+        "path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+        "offset_s": 30,
+        "target_duration_s": 15,
+        "duration_s": 15.0,
+        "bytes": 480180
+      },
+      {
+        "id": "30s",
+        "path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+        "offset_s": 30,
+        "target_duration_s": 30,
+        "duration_s": 30.0,
+        "bytes": 960180
+      },
+      {
+        "id": "60s",
+        "path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+        "offset_s": 30,
+        "target_duration_s": 60,
+        "duration_s": 60.0,
+        "bytes": 1920180
+      },
+      {
+        "id": "180s",
+        "path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+        "offset_s": 30,
+        "target_duration_s": 180,
+        "duration_s": 180.0,
+        "bytes": 5760180
+      },
+      {
+        "id": "300s",
+        "path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+        "offset_s": 30,
+        "target_duration_s": 300,
+        "duration_s": 300.0,
+        "bytes": 9600180
+      }
+    ]
+  },
+  "summary": [
+    {
+      "clip_id": "15s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+      "duration_s": 15.0,
+      "rust_mean_real_s": 6.05,
+      "rust_std_real_s": 0.020000000000000018,
+      "python_mean_real_s": 8.756666666666668,
+      "python_std_real_s": 0.05686240703077305,
+      "rust_mean_rtf": 0.4033333333333333,
+      "python_mean_rtf": 0.5837777777777778,
+      "rust_mean_rss_gib": 6.7708485921223955,
+      "python_mean_rss_gib": 3.261011759440104,
+      "python_vs_rust_speedup": 1.447382920110193,
+      "rust_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society",
+      "python_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society"
+    },
+    {
+      "clip_id": "30s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+      "duration_s": 30.0,
+      "rust_mean_real_s": 11.283333333333333,
+      "rust_std_real_s": 0.18876793513023735,
+      "python_mean_real_s": 14.82,
+      "python_std_real_s": 0.22068076490713887,
+      "rust_mean_rtf": 0.3761111111111111,
+      "python_mean_rtf": 0.494,
+      "rust_mean_rss_gib": 6.7891693115234375,
+      "python_mean_rss_gib": 3.2682342529296875,
+      "python_vs_rust_speedup": 1.3134416543574594,
+      "rust_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its",
+      "python_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its"
+    },
+    {
+      "clip_id": "60s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+      "duration_s": 60.0,
+      "rust_mean_real_s": 19.25,
+      "rust_std_real_s": 0.4995998398718706,
+      "python_mean_real_s": 27.573333333333334,
+      "python_std_real_s": 0.11015141094572141,
+      "rust_mean_rtf": 0.32083333333333336,
+      "python_mean_rtf": 0.45955555555555555,
+      "rust_mean_rss_gib": 6.7805226643880205,
+      "python_mean_rss_gib": 3.277796427408854,
+      "python_vs_rust_speedup": 1.4323809523809525,
+      "rust_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense.",
+      "python_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more"
+    },
+    {
+      "clip_id": "180s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+      "duration_s": 180.0,
+      "rust_mean_real_s": 56.983333333333334,
+      "rust_std_real_s": 1.0454823448214368,
+      "python_mean_real_s": 87.78666666666666,
+      "python_std_real_s": 2.985704830242492,
+      "rust_mean_rtf": 0.31657407407407406,
+      "python_mean_rtf": 0.4877037037037037,
+      "rust_mean_rss_gib": 6.7824554443359375,
+      "python_mean_rss_gib": 3.308349609375,
+      "python_vs_rust_speedup": 1.540567417373501,
+      "rust_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense. This is the end. But in all times it's constant. notary.",
+      "python_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more fundamental treatment The struggle between liberty and authority is the most conspicuous feature in the portions of history with which we are earliest familiar, particularly in that of Greece, Rome and England. But in old times this contest was between subjects or some classes of subjects and the government by liberty was meant protection against the tyranny of the political rulers the rulers were conceived except in some of the popular governments of greece as in a necessarily antagonistic position to the people whom they ruled they consisted of a governing one or a governing tribe or caste who derived their authority from inheritance or conquest who at all events did not hold it at the pleasure of the governed and whose supremacy men did not venture perhaps did not desire to contest whatever precautions might be taken against its oppressive exercise their power was regarded as necessary but also as highly dangerous as a weapon which they would attempt to use against their subjects no less than against external enemies to prevent the weaker members of the community from being preyed upon by innumerable vultures it was needful that there should be an animal of prey stronger than the rest commissioned to keep them down but as the king of the vultures would be no less bent upon preying on the flock than any of the minor harpies it was indispensable to be in a perpetual attitude of defence against his beak and claws the aim therefore of patriots was to set limits"
+    },
+    {
+      "clip_id": "300s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+      "duration_s": 300.0,
+      "rust_mean_real_s": 93.93333333333334,
+      "rust_std_real_s": 0.3962743157628763,
+      "python_mean_real_s": 183.62,
+      "python_std_real_s": 0.557584074378029,
+      "rust_mean_rtf": 0.3131111111111111,
+      "python_mean_rtf": 0.6120666666666666,
+      "rust_mean_rss_gib": 6.7605234781901045,
+      "python_mean_rss_gib": 3.3210856119791665,
+      "python_vs_rust_speedup": 1.954790631653655,
+      "rust_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense. This is the end. But in all times it's constant. notary. It was intended in two ways. First, by obtaining a recognition of self-infinitives, called political liberties or rights, which is a self-infinitives in the world. And which if he did in change specific resistances or general rebellion was outside a societal a second and individualist being was this dimension of constitutional checks by which the consent of the community or the body of some sort of those representatives interests was made a necessary condition to some of the more important acts of the government to the first of these modes of limitation the ruling power in most european countries was compelled more or less to submit it was not so with the second and the fineness or the coralline of the great necessity to attain a more completely became everywhere the principal object of the lovers of liberty. And so long as I was content to come back on any by another, and to be held by a master, and to be in the entirety of more effective things, they did not carry their aspirations beyond this point. But i am however saying in the progress of human affairs when men cease to think it a necessity of nature that they have a legitimate independent power a positive interest in themselves it appeared to them much better that the various magistrates of the state",
+      "python_stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more fundamental treatment The struggle between liberty and authority is the most conspicuous feature in the portions of history with which we are earliest familiar, particularly in that of Greece, Rome and England. But in old times this contest was between subjects or some classes of subjects and the government by liberty was meant protection against the tyranny of the political rulers the rulers were conceived except in some of the popular governments of greece as in a necessarily antagonistic position to the people whom they ruled they consisted of a governing one or a governing tribe or caste who derived their authority from inheritance or conquest who at all events did not hold it at the pleasure of the governed and whose supremacy men did not venture perhaps did not desire to contest whatever precautions might be taken against its oppressive exercise their power was regarded as necessary but also as highly dangerous as a weapon which they would attempt to use against their subjects no less than against external enemies to prevent the weaker members of the community from being preyed upon by innumerable vultures it was needful that there should be an animal of prey stronger than the rest commissioned to keep them down but as the king of the vultures would be no less bent upon preying on the flock than any of the minor harpies it was indispensable to be in a perpetual attitude of defence against his beak and claws the aim therefore of patriots was to set limits to the power which the ruler should be suffered to exercise over the community and this limitation was what they meant by liberty it was attempted in two ways first by obtaining a recognition of certain immunities called political liberties or rights which it was to be regarded as a breach of duty in the ruler to infringe and which if he did infringe specific resistance or general rebellion was held to be justifiable a second and generally a later expedient was the establishment of constitutional checks by which the consent of the community or of a body of some sort supposed to represent its interests was made a necessary condition to some of the more important acts of the governing power to the first of these modes of limitation the ruling power in most european countries was compelled more or less to submit it was not so with the second and to attain this or when already in some degree possessed to attain it more completely became everywhere the principal object of the lovers of liberty. And so long as mankind was content to combat one enemy by another, and to be ruled by a master, on condition of being guaranteed more or less efficaciously against his tyranny, they did not carry their aspirations beyond this point. A time however came in the progress of human affairs when men ceased to think it a necessity of nature that their governors should be an independent power opposed in interest to themselves it appeared to them much better that the various magistrates of the state"
+    }
+  ],
+  "runs": [
+    {
+      "real_s": 6.05,
+      "max_rss_bytes": 7276478464,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society",
+      "backend": "rust",
+      "clip_id": "15s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+      "duration_s": 15.0,
+      "run_index": 1,
+      "rtf": 0.4033333333333333
+    },
+    {
+      "real_s": 6.03,
+      "max_rss_bytes": 7269826560,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society",
+      "backend": "rust",
+      "clip_id": "15s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+      "duration_s": 15.0,
+      "run_index": 2,
+      "rtf": 0.402
+    },
+    {
+      "real_s": 6.07,
+      "max_rss_bytes": 7264124928,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society",
+      "backend": "rust",
+      "clip_id": "15s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+      "duration_s": 15.0,
+      "run_index": 3,
+      "rtf": 0.4046666666666667
+    },
+    {
+      "real_s": 8.74,
+      "max_rss_bytes": 3499507712,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society",
+      "backend": "python",
+      "clip_id": "15s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+      "duration_s": 15.0,
+      "run_index": 1,
+      "rtf": 0.5826666666666667
+    },
+    {
+      "real_s": 8.71,
+      "max_rss_bytes": 3499393024,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society",
+      "backend": "python",
+      "clip_id": "15s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+      "duration_s": 15.0,
+      "run_index": 2,
+      "rtf": 0.5806666666666668
+    },
+    {
+      "real_s": 8.82,
+      "max_rss_bytes": 3505553408,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society",
+      "backend": "python",
+      "clip_id": "15s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+      "duration_s": 15.0,
+      "run_index": 3,
+      "rtf": 0.588
+    },
+    {
+      "real_s": 11.24,
+      "max_rss_bytes": 7279591424,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its",
+      "backend": "rust",
+      "clip_id": "30s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+      "duration_s": 30.0,
+      "run_index": 1,
+      "rtf": 0.37466666666666665
+    },
+    {
+      "real_s": 11.12,
+      "max_rss_bytes": 7279345664,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its",
+      "backend": "rust",
+      "clip_id": "30s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+      "duration_s": 30.0,
+      "run_index": 2,
+      "rtf": 0.37066666666666664
+    },
+    {
+      "real_s": 11.49,
+      "max_rss_bytes": 7310508032,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its",
+      "backend": "rust",
+      "clip_id": "30s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+      "duration_s": 30.0,
+      "run_index": 3,
+      "rtf": 0.383
+    },
+    {
+      "real_s": 14.59,
+      "max_rss_bytes": 3504979968,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its",
+      "backend": "python",
+      "clip_id": "30s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+      "duration_s": 30.0,
+      "run_index": 1,
+      "rtf": 0.48633333333333334
+    },
+    {
+      "real_s": 14.84,
+      "max_rss_bytes": 3511681024,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its",
+      "backend": "python",
+      "clip_id": "30s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+      "duration_s": 30.0,
+      "run_index": 2,
+      "rtf": 0.49466666666666664
+    },
+    {
+      "real_s": 15.03,
+      "max_rss_bytes": 3511058432,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its",
+      "backend": "python",
+      "clip_id": "30s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+      "duration_s": 30.0,
+      "run_index": 3,
+      "rtf": 0.501
+    },
+    {
+      "real_s": 19.81,
+      "max_rss_bytes": 7269613568,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense.",
+      "backend": "rust",
+      "clip_id": "60s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+      "duration_s": 60.0,
+      "run_index": 1,
+      "rtf": 0.33016666666666666
+    },
+    {
+      "real_s": 19.09,
+      "max_rss_bytes": 7301365760,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense.",
+      "backend": "rust",
+      "clip_id": "60s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+      "duration_s": 60.0,
+      "run_index": 2,
+      "rtf": 0.31816666666666665
+    },
+    {
+      "real_s": 18.85,
+      "max_rss_bytes": 7270612992,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense.",
+      "backend": "rust",
+      "clip_id": "60s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+      "duration_s": 60.0,
+      "run_index": 3,
+      "rtf": 0.3141666666666667
+    },
+    {
+      "real_s": 27.58,
+      "max_rss_bytes": 3517251584,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more",
+      "backend": "python",
+      "clip_id": "60s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+      "duration_s": 60.0,
+      "run_index": 1,
+      "rtf": 0.4596666666666666
+    },
+    {
+      "real_s": 27.68,
+      "max_rss_bytes": 3523559424,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more",
+      "backend": "python",
+      "clip_id": "60s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+      "duration_s": 60.0,
+      "run_index": 2,
+      "rtf": 0.4613333333333333
+    },
+    {
+      "real_s": 27.46,
+      "max_rss_bytes": 3517710336,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more",
+      "backend": "python",
+      "clip_id": "60s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+      "duration_s": 60.0,
+      "run_index": 3,
+      "rtf": 0.45766666666666667
+    },
+    {
+      "real_s": 58.01,
+      "max_rss_bytes": 7267172352,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense. This is the end. But in all times it's constant. notary.",
+      "backend": "rust",
+      "clip_id": "180s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+      "duration_s": 180.0,
+      "run_index": 1,
+      "rtf": 0.3222777777777778
+    },
+    {
+      "real_s": 55.92,
+      "max_rss_bytes": 7273086976,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense. This is the end. But in all times it's constant. notary.",
+      "backend": "rust",
+      "clip_id": "180s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+      "duration_s": 180.0,
+      "run_index": 2,
+      "rtf": 0.3106666666666667
+    },
+    {
+      "real_s": 57.02,
+      "max_rss_bytes": 7307558912,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense. This is the end. But in all times it's constant. notary.",
+      "backend": "rust",
+      "clip_id": "180s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+      "duration_s": 180.0,
+      "run_index": 3,
+      "rtf": 0.31677777777777777
+    },
+    {
+      "real_s": 90.26,
+      "max_rss_bytes": 3552509952,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more fundamental treatment The struggle between liberty and authority is the most conspicuous feature in the portions of history with which we are earliest familiar, particularly in that of Greece, Rome and England. But in old times this contest was between subjects or some classes of subjects and the government by liberty was meant protection against the tyranny of the political rulers the rulers were conceived except in some of the popular governments of greece as in a necessarily antagonistic position to the people whom they ruled they consisted of a governing one or a governing tribe or caste who derived their authority from inheritance or conquest who at all events did not hold it at the pleasure of the governed and whose supremacy men did not venture perhaps did not desire to contest whatever precautions might be taken against its oppressive exercise their power was regarded as necessary but also as highly dangerous as a weapon which they would attempt to use against their subjects no less than against external enemies to prevent the weaker members of the community from being preyed upon by innumerable vultures it was needful that there should be an animal of prey stronger than the rest commissioned to keep them down but as the king of the vultures would be no less bent upon preying on the flock than any of the minor harpies it was indispensable to be in a perpetual attitude of defence against his beak and claws the aim therefore of patriots was to set limits",
+      "backend": "python",
+      "clip_id": "180s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+      "duration_s": 180.0,
+      "run_index": 1,
+      "rtf": 0.5014444444444445
+    },
+    {
+      "real_s": 88.63,
+      "max_rss_bytes": 3548659712,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more fundamental treatment The struggle between liberty and authority is the most conspicuous feature in the portions of history with which we are earliest familiar, particularly in that of Greece, Rome and England. But in old times this contest was between subjects or some classes of subjects and the government by liberty was meant protection against the tyranny of the political rulers the rulers were conceived except in some of the popular governments of greece as in a necessarily antagonistic position to the people whom they ruled they consisted of a governing one or a governing tribe or caste who derived their authority from inheritance or conquest who at all events did not hold it at the pleasure of the governed and whose supremacy men did not venture perhaps did not desire to contest whatever precautions might be taken against its oppressive exercise their power was regarded as necessary but also as highly dangerous as a weapon which they would attempt to use against their subjects no less than against external enemies to prevent the weaker members of the community from being preyed upon by innumerable vultures it was needful that there should be an animal of prey stronger than the rest commissioned to keep them down but as the king of the vultures would be no less bent upon preying on the flock than any of the minor harpies it was indispensable to be in a perpetual attitude of defence against his beak and claws the aim therefore of patriots was to set limits",
+      "backend": "python",
+      "clip_id": "180s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+      "duration_s": 180.0,
+      "run_index": 2,
+      "rtf": 0.4923888888888889
+    },
+    {
+      "real_s": 84.47,
+      "max_rss_bytes": 3555770368,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more fundamental treatment The struggle between liberty and authority is the most conspicuous feature in the portions of history with which we are earliest familiar, particularly in that of Greece, Rome and England. But in old times this contest was between subjects or some classes of subjects and the government by liberty was meant protection against the tyranny of the political rulers the rulers were conceived except in some of the popular governments of greece as in a necessarily antagonistic position to the people whom they ruled they consisted of a governing one or a governing tribe or caste who derived their authority from inheritance or conquest who at all events did not hold it at the pleasure of the governed and whose supremacy men did not venture perhaps did not desire to contest whatever precautions might be taken against its oppressive exercise their power was regarded as necessary but also as highly dangerous as a weapon which they would attempt to use against their subjects no less than against external enemies to prevent the weaker members of the community from being preyed upon by innumerable vultures it was needful that there should be an animal of prey stronger than the rest commissioned to keep them down but as the king of the vultures would be no less bent upon preying on the flock than any of the minor harpies it was indispensable to be in a perpetual attitude of defence against his beak and claws the aim therefore of patriots was to set limits",
+      "backend": "python",
+      "clip_id": "180s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+      "duration_s": 180.0,
+      "run_index": 3,
+      "rtf": 0.4692777777777778
+    },
+    {
+      "real_s": 93.97,
+      "max_rss_bytes": 7250165760,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense. This is the end. But in all times it's constant. notary. It was intended in two ways. First, by obtaining a recognition of self-infinitives, called political liberties or rights, which is a self-infinitives in the world. And which if he did in change specific resistances or general rebellion was outside a societal a second and individualist being was this dimension of constitutional checks by which the consent of the community or the body of some sort of those representatives interests was made a necessary condition to some of the more important acts of the government to the first of these modes of limitation the ruling power in most european countries was compelled more or less to submit it was not so with the second and the fineness or the coralline of the great necessity to attain a more completely became everywhere the principal object of the lovers of liberty. And so long as I was content to come back on any by another, and to be held by a master, and to be in the entirety of more effective things, they did not carry their aspirations beyond this point. But i am however saying in the progress of human affairs when men cease to think it a necessity of nature that they have a legitimate independent power a positive interest in themselves it appeared to them much better that the various magistrates of the state",
+      "backend": "rust",
+      "clip_id": "300s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+      "duration_s": 300.0,
+      "run_index": 1,
+      "rtf": 0.3132333333333333
+    },
+    {
+      "real_s": 94.31,
+      "max_rss_bytes": 7262732288,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense. This is the end. But in all times it's constant. notary. It was intended in two ways. First, by obtaining a recognition of self-infinitives, called political liberties or rights, which is a self-infinitives in the world. And which if he did in change specific resistances or general rebellion was outside a societal a second and individualist being was this dimension of constitutional checks by which the consent of the community or the body of some sort of those representatives interests was made a necessary condition to some of the more important acts of the government to the first of these modes of limitation the ruling power in most european countries was compelled more or less to submit it was not so with the second and the fineness or the coralline of the great necessity to attain a more completely became everywhere the principal object of the lovers of liberty. And so long as I was content to come back on any by another, and to be held by a master, and to be in the entirety of more effective things, they did not carry their aspirations beyond this point. But i am however saying in the progress of human affairs when men cease to think it a necessity of nature that they have a legitimate independent power a positive interest in themselves it appeared to them much better that the various magistrates of the state",
+      "backend": "rust",
+      "clip_id": "300s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+      "duration_s": 300.0,
+      "run_index": 2,
+      "rtf": 0.3143666666666667
+    },
+    {
+      "real_s": 93.52,
+      "max_rss_bytes": 7264272384,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its late and present and is likely soon to make its own place as the vital question of the future It is so far from being new. That's in a sense. That's in a sense. That's in a sense. This is the end. But in all times it's constant. notary. It was intended in two ways. First, by obtaining a recognition of self-infinitives, called political liberties or rights, which is a self-infinitives in the world. And which if he did in change specific resistances or general rebellion was outside a societal a second and individualist being was this dimension of constitutional checks by which the consent of the community or the body of some sort of those representatives interests was made a necessary condition to some of the more important acts of the government to the first of these modes of limitation the ruling power in most european countries was compelled more or less to submit it was not so with the second and the fineness or the coralline of the great necessity to attain a more completely became everywhere the principal object of the lovers of liberty. And so long as I was content to come back on any by another, and to be held by a master, and to be in the entirety of more effective things, they did not carry their aspirations beyond this point. But i am however saying in the progress of human affairs when men cease to think it a necessity of nature that they have a legitimate independent power a positive interest in themselves it appeared to them much better that the various magistrates of the state",
+      "backend": "rust",
+      "clip_id": "300s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+      "duration_s": 300.0,
+      "run_index": 3,
+      "rtf": 0.3117333333333333
+    },
+    {
+      "real_s": 184.25,
+      "max_rss_bytes": 3564077056,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more fundamental treatment The struggle between liberty and authority is the most conspicuous feature in the portions of history with which we are earliest familiar, particularly in that of Greece, Rome and England. But in old times this contest was between subjects or some classes of subjects and the government by liberty was meant protection against the tyranny of the political rulers the rulers were conceived except in some of the popular governments of greece as in a necessarily antagonistic position to the people whom they ruled they consisted of a governing one or a governing tribe or caste who derived their authority from inheritance or conquest who at all events did not hold it at the pleasure of the governed and whose supremacy men did not venture perhaps did not desire to contest whatever precautions might be taken against its oppressive exercise their power was regarded as necessary but also as highly dangerous as a weapon which they would attempt to use against their subjects no less than against external enemies to prevent the weaker members of the community from being preyed upon by innumerable vultures it was needful that there should be an animal of prey stronger than the rest commissioned to keep them down but as the king of the vultures would be no less bent upon preying on the flock than any of the minor harpies it was indispensable to be in a perpetual attitude of defence against his beak and claws the aim therefore of patriots was to set limits to the power which the ruler should be suffered to exercise over the community and this limitation was what they meant by liberty it was attempted in two ways first by obtaining a recognition of certain immunities called political liberties or rights which it was to be regarded as a breach of duty in the ruler to infringe and which if he did infringe specific resistance or general rebellion was held to be justifiable a second and generally a later expedient was the establishment of constitutional checks by which the consent of the community or of a body of some sort supposed to represent its interests was made a necessary condition to some of the more important acts of the governing power to the first of these modes of limitation the ruling power in most european countries was compelled more or less to submit it was not so with the second and to attain this or when already in some degree possessed to attain it more completely became everywhere the principal object of the lovers of liberty. And so long as mankind was content to combat one enemy by another, and to be ruled by a master, on condition of being guaranteed more or less efficaciously against his tyranny, they did not carry their aspirations beyond this point. A time however came in the progress of human affairs when men ceased to think it a necessity of nature that their governors should be an independent power opposed in interest to themselves it appeared to them much better that the various magistrates of the state",
+      "backend": "python",
+      "clip_id": "300s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+      "duration_s": 300.0,
+      "run_index": 1,
+      "rtf": 0.6141666666666666
+    },
+    {
+      "real_s": 183.42,
+      "max_rss_bytes": 3570319360,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more fundamental treatment The struggle between liberty and authority is the most conspicuous feature in the portions of history with which we are earliest familiar, particularly in that of Greece, Rome and England. But in old times this contest was between subjects or some classes of subjects and the government by liberty was meant protection against the tyranny of the political rulers the rulers were conceived except in some of the popular governments of greece as in a necessarily antagonistic position to the people whom they ruled they consisted of a governing one or a governing tribe or caste who derived their authority from inheritance or conquest who at all events did not hold it at the pleasure of the governed and whose supremacy men did not venture perhaps did not desire to contest whatever precautions might be taken against its oppressive exercise their power was regarded as necessary but also as highly dangerous as a weapon which they would attempt to use against their subjects no less than against external enemies to prevent the weaker members of the community from being preyed upon by innumerable vultures it was needful that there should be an animal of prey stronger than the rest commissioned to keep them down but as the king of the vultures would be no less bent upon preying on the flock than any of the minor harpies it was indispensable to be in a perpetual attitude of defence against his beak and claws the aim therefore of patriots was to set limits to the power which the ruler should be suffered to exercise over the community and this limitation was what they meant by liberty it was attempted in two ways first by obtaining a recognition of certain immunities called political liberties or rights which it was to be regarded as a breach of duty in the ruler to infringe and which if he did infringe specific resistance or general rebellion was held to be justifiable a second and generally a later expedient was the establishment of constitutional checks by which the consent of the community or of a body of some sort supposed to represent its interests was made a necessary condition to some of the more important acts of the governing power to the first of these modes of limitation the ruling power in most european countries was compelled more or less to submit it was not so with the second and to attain this or when already in some degree possessed to attain it more completely became everywhere the principal object of the lovers of liberty. And so long as mankind was content to combat one enemy by another, and to be ruled by a master, on condition of being guaranteed more or less efficaciously against his tyranny, they did not carry their aspirations beyond this point. A time however came in the progress of human affairs when men ceased to think it a necessity of nature that their governors should be an independent power opposed in interest to themselves it appeared to them much better that the various magistrates of the state",
+      "backend": "python",
+      "clip_id": "300s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+      "duration_s": 300.0,
+      "run_index": 2,
+      "rtf": 0.6113999999999999
+    },
+    {
+      "real_s": 183.19,
+      "max_rss_bytes": 3563569152,
+      "stdout": "fortunately opposed to the misnamed doctrine of philosophical necessity but civil or social liberty the nature and limits of the power which can be legitimately exercised by society over the individual a question seldom stated and hardly ever discussed in general terms but which profoundly influences the practical controversies of the age by its latent presence and is likely soon to make itself recognized as the vital question of the future it is so far from being new that in a certain sense it has divided mankind almost from the remotest ages but in the stage of progress into which the more civilized portions of the species have now entered it presents itself under new conditions and requires a different and more fundamental treatment The struggle between liberty and authority is the most conspicuous feature in the portions of history with which we are earliest familiar, particularly in that of Greece, Rome and England. But in old times this contest was between subjects or some classes of subjects and the government by liberty was meant protection against the tyranny of the political rulers the rulers were conceived except in some of the popular governments of greece as in a necessarily antagonistic position to the people whom they ruled they consisted of a governing one or a governing tribe or caste who derived their authority from inheritance or conquest who at all events did not hold it at the pleasure of the governed and whose supremacy men did not venture perhaps did not desire to contest whatever precautions might be taken against its oppressive exercise their power was regarded as necessary but also as highly dangerous as a weapon which they would attempt to use against their subjects no less than against external enemies to prevent the weaker members of the community from being preyed upon by innumerable vultures it was needful that there should be an animal of prey stronger than the rest commissioned to keep them down but as the king of the vultures would be no less bent upon preying on the flock than any of the minor harpies it was indispensable to be in a perpetual attitude of defence against his beak and claws the aim therefore of patriots was to set limits to the power which the ruler should be suffered to exercise over the community and this limitation was what they meant by liberty it was attempted in two ways first by obtaining a recognition of certain immunities called political liberties or rights which it was to be regarded as a breach of duty in the ruler to infringe and which if he did infringe specific resistance or general rebellion was held to be justifiable a second and generally a later expedient was the establishment of constitutional checks by which the consent of the community or of a body of some sort supposed to represent its interests was made a necessary condition to some of the more important acts of the governing power to the first of these modes of limitation the ruling power in most european countries was compelled more or less to submit it was not so with the second and to attain this or when already in some degree possessed to attain it more completely became everywhere the principal object of the lovers of liberty. And so long as mankind was content to combat one enemy by another, and to be ruled by a master, on condition of being guaranteed more or less efficaciously against his tyranny, they did not carry their aspirations beyond this point. A time however came in the progress of human affairs when men ceased to think it a necessity of nature that their governors should be an independent power opposed in interest to themselves it appeared to them much better that the various magistrates of the state",
+      "backend": "python",
+      "clip_id": "300s",
+      "audio_path": "/Users/mishca/scripts/voxmlx/voxmlx-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+      "duration_s": 300.0,
+      "run_index": 3,
+      "rtf": 0.6106333333333334
+    }
+  ]
+}

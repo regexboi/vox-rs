@@ -1,0 +1,56 @@
+{
+  "repo_root": "/Users/mishca/scripts/vox-rs",
+  "bench_root": "/Users/mishca/scripts/vox-rs/benchmarks",
+  "source": {
+    "id": "on_liberty_ch1",
+    "title": "On Liberty, Chapter I",
+    "page_url": "https://pressbooks.library.torontomu.ca/onliberty/back-matter/librivox-audio-book/",
+    "audio_url": "https://ia800300.us.archive.org/6/items/on_liberty_librivox/on_liberty_1_mill.mp3",
+    "license": "Public domain",
+    "download_path": "/Users/mishca/scripts/vox-rs/benchmarks/downloads/on_liberty_ch1.mp3",
+    "duration_s": 2690.55475,
+    "bytes": 43049395
+  },
+  "clips": [
+    {
+      "id": "15s",
+      "path": "/Users/mishca/scripts/vox-rs/benchmarks/audio/on_liberty_ch1_15s.wav",
+      "offset_s": 30,
+      "target_duration_s": 15,
+      "duration_s": 15.0,
+      "bytes": 480180
+    },
+    {
+      "id": "30s",
+      "path": "/Users/mishca/scripts/vox-rs/benchmarks/audio/on_liberty_ch1_30s.wav",
+      "offset_s": 30,
+      "target_duration_s": 30,
+      "duration_s": 30.0,
+      "bytes": 960180
+    },
+    {
+      "id": "60s",
+      "path": "/Users/mishca/scripts/vox-rs/benchmarks/audio/on_liberty_ch1_60s.wav",
+      "offset_s": 30,
+      "target_duration_s": 60,
+      "duration_s": 60.0,
+      "bytes": 1920180
+    },
+    {
+      "id": "180s",
+      "path": "/Users/mishca/scripts/vox-rs/benchmarks/audio/on_liberty_ch1_180s.wav",
+      "offset_s": 30,
+      "target_duration_s": 180,
+      "duration_s": 180.0,
+      "bytes": 5760180
+    },
+    {
+      "id": "300s",
+      "path": "/Users/mishca/scripts/vox-rs/benchmarks/audio/on_liberty_ch1_300s.wav",
+      "offset_s": 30,
+      "target_duration_s": 300,
+      "duration_s": 300.0,
+      "bytes": 9600180
+    }
+  ]
+}
